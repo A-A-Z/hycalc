@@ -49,4 +49,3 @@ describe('<CalendarPage />', () => {
     expect(localStorage.getItem('2026-12')).toBe('{"1":"onsite"}')
   })
 })
-
