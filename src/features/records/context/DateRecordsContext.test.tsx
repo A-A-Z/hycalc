@@ -14,27 +14,22 @@ vi.mock('features/status', () => ({
 }))
 
 describe('DateRecordsContext', () => {
-  const getItemSpy = vi.spyOn(Storage.prototype, 'getItem')
-  const setItemSpy = vi.spyOn(Storage.prototype, 'setItem')
-  const clearSpy = vi.spyOn(Storage.prototype, 'clear')
-
   const wrapper = ({ children }: DateRecordsProviderProps) =>
       <DateRecordsProvider>{children}</DateRecordsProvider>
 
   beforeEach(() => {
     vi.useFakeTimers()
     localStorage.clear()
-    getItemSpy.mockClear()
-    setItemSpy.mockClear()
-    clearSpy.mockClear()
   })
 
   afterEach(() => {
     vi.restoreAllMocks()
+    vi.useRealTimers()
   })
 
   describe('setDateRecord', () => {
     test('can update records', () => {
+      const setItemSpy = vi.spyOn(Storage.prototype, 'setItem')
       const { result } = renderHook(() => use(DateRecordsContext), { wrapper })
 
       // state starts blank

@@ -56,7 +56,7 @@ describe('<ToolImport />', () => {
   })
 
   test('Uploading file shows Import modal', async () => {
-    const { getByLabelText, queryByRole, getByRole } = render(<ToolImport index={0} handleKeyDown={vi.fn()} />)
+    const { getByLabelText, queryByRole, findByRole, getByRole } = render(<ToolImport index={0} handleKeyDown={vi.fn()} />)
     // modal closed by default
     expect(queryByRole('dialog')).not.toBeInTheDocument()
 
@@ -68,12 +68,12 @@ describe('<ToolImport />', () => {
     expect(fileBtn.files!.length).toBe(1)
 
     // shows modal
-    expect(getByRole('dialog')).toBeInTheDocument()
+    expect(await findByRole('dialog')).toBeInTheDocument()
     expect(getByRole('heading', { name: 'Imported entries', level: 3 })).toBeInTheDocument()
   })
 
   test('Handle close', async () => {
-    const { getByLabelText, queryByRole, getByRole } = render(<ToolImport index={0} handleKeyDown={vi.fn()} />)
+    const { getByLabelText, queryByRole, findByRole, getByRole } = render(<ToolImport index={0} handleKeyDown={vi.fn()} />)
     // modal closed by default
     expect(queryByRole('dialog')).not.toBeInTheDocument()
 
@@ -82,7 +82,7 @@ describe('<ToolImport />', () => {
     await userEvent.upload(fileBtn, fileValid);
 
     // shows modal
-    expect(getByRole('dialog')).toBeInTheDocument()
+    expect(await findByRole('dialog')).toBeInTheDocument()
     
     const closeBtn = getByRole('button', { name: 'Cancel' })
     await userEvent.click(closeBtn);
@@ -108,7 +108,7 @@ describe('<ToolImport />', () => {
   })
 
   test('Handles bad data', async () => {
-    const { getByLabelText, queryByRole, getByRole, getByText } = render(<ToolImport index={0} handleKeyDown={vi.fn()} />)
+    const { getByLabelText, queryByRole, findByRole, getByText } = render(<ToolImport index={0} handleKeyDown={vi.fn()} />)
     // modal closed by default
     expect(queryByRole('dialog')).not.toBeInTheDocument()
 
@@ -120,12 +120,12 @@ describe('<ToolImport />', () => {
     expect(fileBtn.files!.length).toBe(1)
 
     // shows error modal
-    expect(getByRole('dialog')).toBeInTheDocument()
+    expect(await findByRole('dialog')).toBeInTheDocument()
     expect(getByText('There was an error with the selected file.')).toBeInTheDocument()
   })
 
   test('Handles valid JSON with no data', async () => {
-    const { getByLabelText, queryByRole, getByRole, getByText } = render(<ToolImport index={0} handleKeyDown={vi.fn()} />)
+    const { getByLabelText, queryByRole, findByRole, getByText } = render(<ToolImport index={0} handleKeyDown={vi.fn()} />)
     // modal closed by default
     expect(queryByRole('dialog')).not.toBeInTheDocument()
 
@@ -137,7 +137,7 @@ describe('<ToolImport />', () => {
     expect(fileBtn.files!.length).toBe(1)
 
     // shows error modal
-    expect(getByRole('dialog')).toBeInTheDocument()
+    expect(await findByRole('dialog')).toBeInTheDocument()
     expect(getByText('There was an error with the selected file.')).toBeInTheDocument()
   })
 

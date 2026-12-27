@@ -14,27 +14,20 @@ import type {
   DateRecordJson
 } from '../types'
 
+const loadRecords = (key: string) => localStorage.getItem(key) ?? '{}'
+
 export const DateRecordsProvider: FC<DateRecordsProviderProps> = ({ children }) => {
-  const BLANK_VALUE = '{}'
   const { year, month } = use(StatusContext)
-
-  // create states
-  const [records, setRecords] =  useState<string>(BLANK_VALUE)
-  const [isLoaded, setIsLoaded] = useState(false)
-
-  // setup localstorage tools
   const recordKey = `${year}-${month}`
+  const [loadedKey, setLoadedKey] = useState(recordKey)
+  const [records, setRecords] = useState(() => loadRecords(recordKey))
+  const isLoaded = loadedKey === recordKey
 
-  /********************* Handle Loading **********************/
-
-  useEffect(() => {  
-    // load saved key
-    const recordsJson = localStorage.getItem(recordKey)
-
-    // update state with records (or blank if not found)
-    setRecords(recordsJson ?? BLANK_VALUE)
-    setIsLoaded(true)
-  }, [recordKey])
+  // Switch records before rendering children or scheduling a save for the new month.
+  if (!isLoaded) {
+    setLoadedKey(recordKey)
+    setRecords(loadRecords(recordKey))
+  }
 
   /********************* Handle Saving **********************/
 
@@ -45,6 +38,11 @@ export const DateRecordsProvider: FC<DateRecordsProviderProps> = ({ children }) 
 
   // debounce the save callback so it only saves after changes are finished
   const saveDebounced = useDebounceCallback(save, 1500)
+
+  // Finish pending edits when leaving a month, before it can be loaded again.
+  useEffect(() => () => {
+    saveDebounced.flush()
+  }, [saveDebounced])
 
   useEffect(() => {
     // on records change call the debounced save function (if loaded)

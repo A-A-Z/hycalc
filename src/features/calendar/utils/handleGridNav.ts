@@ -1,9 +1,8 @@
-import type { MutableRefObject } from 'react'
 import type { WeekRef } from '../types'
 
 // handle keyDown nav events for grid
 export const handleGridNav = (
-  cellRefs: MutableRefObject<WeekRef[]>,
+  cellRefs: WeekRef[],
   rowIndex: number,
   columnIndex: number,
   key: string
@@ -34,38 +33,32 @@ export const handleGridNav = (
 
     case 'End':
       // to the end of the row
-      newColumnIndex = cellRefs.current[rowIndex].findLastIndex(
+      newColumnIndex = cellRefs[rowIndex].findLastIndex(
         ref => ref?.current !== undefined && ref?.current !== null
       )
       break
 
     case 'Home':
       // to the start of the row
-      newColumnIndex = cellRefs.current[rowIndex].findIndex(
+      newColumnIndex = cellRefs[rowIndex].findIndex(
         ref => ref?.current !== undefined && ref?.current !== null
       )
       break
 
     case 'PageDown':
       // to the bottom item in column
-      newRowIndex = cellRefs.current.findLastIndex(
+      newRowIndex = cellRefs.findLastIndex(
         ref => ref !== null && ref[columnIndex]?.current !== undefined && ref[columnIndex]?.current !== null
       )
       break
 
     case 'PageUp':
       // to the up item in column
-      newRowIndex = cellRefs.current.findIndex(
+      newRowIndex = cellRefs.findIndex(
         ref => ref !== null && ref[columnIndex]?.current !== undefined && ref[columnIndex]?.current !== null
       )
       break
   }
 
-  // if new pos is invalid then return
-  if (cellRefs.current?.[newRowIndex]?.[newColumnIndex] === undefined) {
-    return
-  }
-
-  // focus on new pos
-  cellRefs.current[newRowIndex][newColumnIndex].current?.focus()
+  cellRefs[newRowIndex]?.[newColumnIndex]?.current?.focus()
 }
