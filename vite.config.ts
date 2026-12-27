@@ -72,9 +72,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      features: path.resolve(__dirname, './src/features'),
-      global: path.resolve(__dirname, './src/global'),
-      lib: path.resolve(__dirname, './src/lib')
+      features: path.resolve(import.meta.dirname, './src/features'),
+      global: path.resolve(import.meta.dirname, './src/global'),
+      lib: path.resolve(import.meta.dirname, './src/lib')
     }
   },
   test: {
