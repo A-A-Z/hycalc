@@ -19,4 +19,4 @@ export interface RatioProps {
   isEstVisible: boolean
 }
 
-export interface LiveStatusProps extends RatioProps {}
+export type LiveStatusProps = RatioProps

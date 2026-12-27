@@ -1,18 +1,15 @@
-import { useRef, createRef } from 'react'
+import { createRef } from 'react'
 import { describe, test, expect } from 'vitest'
 import { render, fireEvent } from '@testing-library/react'
 import { handleGridNav } from './handleGridNav'
 
-import type { WeekRef } from '../types'
-
 const Grid = () => {
-  const dayRefs = useRef<WeekRef[]>([[], [], []])
-
   const rows = [
     [false, true, true],
     [true, true, true],
     [true, true, false]
   ]
+  const dayRefs = rows.map(row => row.map(() => createRef<HTMLButtonElement>()))
 
   return (
     <div>
@@ -28,12 +25,11 @@ const Grid = () => {
               )
             }
 
-            dayRefs.current[rowIndex][colIndex] = createRef<HTMLButtonElement>()
             return (
               <button
                 key={`row-${rowIndex}-col-${colIndex}`}
                 data-testid={`row-${rowIndex}-col-${colIndex}`}
-                ref={dayRefs.current[rowIndex][colIndex]}
+                ref={dayRefs[rowIndex][colIndex]}
                 onKeyDown={e => handleGridNav(dayRefs, rowIndex, colIndex, e.key)}
               />
             )

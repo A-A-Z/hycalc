@@ -18,7 +18,7 @@ export const ToolImport: FC<ToolProps> = ({ index, handleKeyDown, ref, ...props 
       const json = JSON.parse(data)
       // set parsed data (or null if not valid)
       setData(isDataValid(json) ? json : null)
-    } catch (error) {
+    } catch {
       // failed to parse JSON show error
       setData(null)
     }

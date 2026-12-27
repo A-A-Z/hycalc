@@ -26,15 +26,16 @@ Try now live on [GitHub pages](https://a-a-z.github.io/hycalc/).
 
 ## Running locally
 
-Clone this repo and install dependencies via `npm install`.
+We recommend Node.js 26 to match GitHub Actions. After cloning the repository, run `npm ci` in the project directory to install the versions pinned in `package-lock.json`.
 
-Once setup you can use these commands:
+### Development commands
 
-- `npm run dev`: Starts the development server using Vite.
-- `npm run build`: Compiles TypeScript files and builds the production version of the package.
-- `npm run lint`: Lints the codebase for potential issues using ESLint.
-- `npm run preview`: Previews the built application.
-- `npm run test`: Runs unit tests with coverage reports.
+- `npm run dev` starts the Vite development server.
+- `npm run build` checks TypeScript and builds the production app.
+- `npm run lint` checks the code with ESLint.
+- `npm run preview` serves the production build locally.
+- `npm run test` opens the Vitest UI with coverage enabled.
+- `npx vitest run` runs the tests once, as GitHub Actions does on pull requests.
 
 ## Roadmap
 

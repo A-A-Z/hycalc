@@ -1,5 +1,6 @@
 import { defineConfig, configDefaults } from 'vitest/config'
-import react from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import webfontDownload from 'vite-plugin-webfont-dl'
 import path from 'path'
@@ -7,11 +8,8 @@ import path from 'path'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    react({
-      babel: {
-        plugins: ['babel-plugin-react-compiler']
-      }
-    }),
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
     webfontDownload(),
     VitePWA({ 
       registerType: 'autoUpdate',
@@ -72,9 +70,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      features: path.resolve(__dirname, './src/features'),
-      global: path.resolve(__dirname, './src/global'),
-      lib: path.resolve(__dirname, './src/lib')
+      features: path.resolve(import.meta.dirname, './src/features'),
+      global: path.resolve(import.meta.dirname, './src/global'),
+      lib: path.resolve(import.meta.dirname, './src/lib')
     }
   },
   test: {

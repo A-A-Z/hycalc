@@ -1,4 +1,4 @@
-import { useMemo, useRef, useCallback, createRef, use } from 'react'
+import { useMemo, useCallback, createRef, use } from 'react'
 
 import { format, startOfWeek, endOfMonth, addWeeks, DATE_FORMATS } from 'lib/date'
 import { ConfigContext } from 'features/config'
@@ -10,10 +10,9 @@ import { handleGridNav } from '../utils/handleGridNav'
 import '../assets/calendar.css'
 
 import type { FC } from 'react'
-import type { WeekRef, DayRef, WeekRefFnc } from '../types'
+import type { WeekRefFnc } from '../types'
 
 export const Calendar: FC = () => {
-  const dayRefs = useRef<WeekRef[]>([])
   const {
     gridId,
     year,
@@ -32,12 +31,14 @@ export const Calendar: FC = () => {
     while (currentWeekStart <= lastDayOfMonth) {
       weeks.push(currentWeekStart)
       currentWeekStart = addWeeks(currentWeekStart, 1)
-      const weekdayRefs = Array.from({ length: 7 }, (): DayRef => createRef<HTMLButtonElement>())
-      dayRefs.current.push(weekdayRefs)
     }
 
     return weeks
   }, [firstOfTheMonth])
+
+  const dayRefs = useMemo(() => weeks.map(() =>
+    Array.from({ length: 7 }, () => createRef<HTMLButtonElement>())
+  ), [weeks])
 
   // create callback function for grid keyboard nav
   const handleKeyDown: WeekRefFnc = useCallback((rowIndex, columnIndex, key) => {
@@ -69,7 +70,7 @@ export const Calendar: FC = () => {
             date={week}
             activeMonth={month}
             activeYear={year}
-            weekdayRefs={dayRefs.current[weekIndex]}
+            weekdayRefs={dayRefs[weekIndex]}
             handleKeyDown={handleKeyDown}
           />
         )
