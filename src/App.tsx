@@ -18,6 +18,7 @@
 import { createHashRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { CalendarView } from './views/CalendarPage'
+import { SummaryView } from './views/Summary'
 
 // import themes and global styles and vars
 import 'global/assets/reset.css'
@@ -29,6 +30,10 @@ const router = createHashRouter([
   {
     index: true,
     Component: CalendarView
+  },
+  {
+    path: '/summary/:year',
+    Component: SummaryView
   },
   {
     path: '/:year/:month',
