@@ -1,0 +1,11 @@
+.month-row {
+  td, th {
+    text-align: left;
+  }
+
+  th {
+    font-weight: 400;
+    padding-inline-end: 1rem;
+    width: 5%;
+  }
+}
