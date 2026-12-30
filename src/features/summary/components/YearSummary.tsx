@@ -19,8 +19,9 @@ export const YearSummary: FC<YearSummaryProps> = ({ activeYear }) => {
         <thead className="visually-hidden">
           <tr>
             <th scope="col">Month name</th>
-            <th scope="col">Data 1</th>
-            <th scope="col">Data 2</th>
+            <th scope="col">Entires count</th>
+            <th scope="col">Ratio percent</th>
+            <th scope="col">Ratio count</th>
           </tr>
         </thead>
         <tbody>

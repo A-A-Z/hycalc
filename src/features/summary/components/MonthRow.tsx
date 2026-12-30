@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { DATE_FORMATS, format } from 'lib/date'
 import '../assets/month-row.css'
 
@@ -11,12 +12,18 @@ export const MonthRow : FC<MonthRowProps> = ({ month }) => {
   return (
     <tr className="month-row">
       <th scope="row">
-        <time dateTime={format(month, DATE_FORMATS.dateTimeAttrMonth)}>
-          {format(month, DATE_FORMATS.calendarTitleMonth)}
-        </time>
+        <Link
+          to={format(month, '/yyyy/MMM').toLowerCase()}
+          aria-label={format(month, DATE_FORMATS.monthLabelSR)}
+        >
+          <time dateTime={format(month, DATE_FORMATS.dateTimeAttrMonth)}>
+            {format(month, DATE_FORMATS.calendarTitleMonth)}
+          </time>
+        </Link>
       </th>
-      <td>Cell 2</td>
-      <td>Cell 3</td>
+      <td>14</td>
+      <td>50%</td>
+      <td>data</td>
     </tr>
   )
 }
